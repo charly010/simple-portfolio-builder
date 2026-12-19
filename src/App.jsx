@@ -7,7 +7,7 @@ const euro = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2,
 });
 
-const forecastYears = [2026, 2027, 2028, 2029, 2030];
+const dividendYears = [2026, 2025, 2024, 2023, 2022];
 
 export default function App() {
   const [portfolio, setPortfolio] = useState({});
@@ -23,14 +23,15 @@ export default function App() {
     (total, stock) => total + stock.price * portfolio[stock.symbol],
     0,
   );
-  const annualDividend = holdings.reduce(
-    (total, stock) => total + stock.dividend * portfolio[stock.symbol],
-    0,
-  );
   const highestHoldingValue = Math.max(
     1,
     ...holdings.map((stock) => stock.price * portfolio[stock.symbol]),
   );
+  const dividendForYear = (year) =>
+    holdings.reduce((total, stock) => {
+      const dividend = stock.dividends.find((entry) => entry.year === year);
+      return total + (dividend?.amount ?? 0) * portfolio[stock.symbol];
+    }, 0);
 
   function changeQuantity(symbol, change) {
     setPortfolio((current) => {
@@ -70,6 +71,7 @@ export default function App() {
         <div className="stock-grid">
           {stocks.map((stock) => {
             const quantity = portfolio[stock.symbol] ?? 0;
+            const latestDividend = stock.dividends.find((entry) => entry.year === 2026);
             return (
               <article className={`stock-card ${quantity ? "is-selected" : ""}`} key={stock.symbol}>
                 <div className="stock-card-top">
@@ -80,7 +82,7 @@ export default function App() {
                 <div className="stock-card-bottom">
                   <div>
                     <strong>{euro.format(stock.price)}</strong>
-                    <span className="stock-dividend">Div. {euro.format(stock.dividend)} / action</span>
+                    <span className="stock-dividend">Div. {euro.format(latestDividend?.amount ?? 0)} / action</span>
                   </div>
                   <div className="quantity-control" aria-label={`${stock.name}, quantité ${quantity}`}>
                     <button
@@ -160,20 +162,20 @@ export default function App() {
             <div className="dividend-intro">
               <span className="dividend-icon">↗</span>
               <div>
-                <h3>Dividendes à venir</h3>
-                <p>Estimation annuelle, à portefeuille constant</p>
+                <h3>Dividendes par année</h3>
+                <p>Montant annuel estimé, à portefeuille constant</p>
               </div>
             </div>
             <div className="forecast-grid">
-              {forecastYears.map((year) => (
+              {dividendYears.map((year) => (
                 <div className="forecast-year" key={year}>
                   <span>{year}</span>
-                  <strong>{euro.format(annualDividend)}</strong>
+                  <strong>{euro.format(dividendForYear(year))}</strong>
                 </div>
               ))}
             </div>
             <p className="disclaimer">
-              Simulation indicative basée sur des prix et dividendes fictifs. Les dividendes futurs ne sont pas garantis.
+              Simulation indicative basée sur des prix et dividendes fictifs. Ces montants ne sont pas des prévisions financières.
             </p>
           </div>
         </div>

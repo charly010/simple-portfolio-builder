@@ -1,42 +1,1282 @@
 [
-  { "symbol": "AI", "name": "Air Liquide", "price": 163.4, "dividend": 3.3 },
-  { "symbol": "AIR", "name": "Airbus", "price": 154.2, "dividend": 2.0 },
-  { "symbol": "ALO", "name": "Alstom", "price": 21.8, "dividend": 0.0 },
-  { "symbol": "MT", "name": "ArcelorMittal", "price": 27.6, "dividend": 0.5 },
-  { "symbol": "CS", "name": "AXA", "price": 34.7, "dividend": 1.98 },
-  { "symbol": "BNP", "name": "BNP Paribas", "price": 68.5, "dividend": 4.6 },
-  { "symbol": "EN", "name": "Bouygues", "price": 33.2, "dividend": 2.0 },
-  { "symbol": "CAP", "name": "Capgemini", "price": 174.8, "dividend": 3.4 },
-  { "symbol": "CA", "name": "Carrefour", "price": 14.6, "dividend": 0.92 },
-  { "symbol": "ACA", "name": "Crédit Agricole", "price": 15.3, "dividend": 1.1 },
-  { "symbol": "BN", "name": "Danone", "price": 63.9, "dividend": 2.15 },
-  { "symbol": "DSY", "name": "Dassault Systèmes", "price": 36.2, "dividend": 0.25 },
-  { "symbol": "EDEN", "name": "Edenred", "price": 41.5, "dividend": 1.1 },
-  { "symbol": "EL", "name": "EssilorLuxottica", "price": 211.0, "dividend": 3.95 },
-  { "symbol": "ERF", "name": "Eurofins Scientific", "price": 56.8, "dividend": 0.6 },
-  { "symbol": "RMS", "name": "Hermès", "price": 2260.0, "dividend": 25.0 },
-  { "symbol": "KER", "name": "Kering", "price": 252.0, "dividend": 6.0 },
-  { "symbol": "OR", "name": "L'Oréal", "price": 372.0, "dividend": 7.0 },
-  { "symbol": "LR", "name": "Legrand", "price": 95.6, "dividend": 2.1 },
-  { "symbol": "MC", "name": "LVMH", "price": 638.0, "dividend": 13.0 },
-  { "symbol": "ML", "name": "Michelin", "price": 34.5, "dividend": 1.35 },
-  { "symbol": "ORA", "name": "Orange", "price": 10.8, "dividend": 0.75 },
-  { "symbol": "RI", "name": "Pernod Ricard", "price": 121.4, "dividend": 4.7 },
-  { "symbol": "PUB", "name": "Publicis Groupe", "price": 102.6, "dividend": 3.6 },
-  { "symbol": "RNO", "name": "Renault", "price": 46.3, "dividend": 1.85 },
-  { "symbol": "SAF", "name": "Safran", "price": 218.5, "dividend": 2.2 },
-  { "symbol": "SGO", "name": "Saint-Gobain", "price": 88.4, "dividend": 2.1 },
-  { "symbol": "SAN", "name": "Sanofi", "price": 97.2, "dividend": 3.76 },
-  { "symbol": "SU", "name": "Schneider Electric", "price": 234.0, "dividend": 3.9 },
-  { "symbol": "GLE", "name": "Société Générale", "price": 29.8, "dividend": 1.7 },
-  { "symbol": "STLAP", "name": "Stellantis", "price": 21.5, "dividend": 1.55 },
-  { "symbol": "STMPA", "name": "STMicroelectronics", "price": 27.4, "dividend": 0.36 },
-  { "symbol": "TEP", "name": "Teleperformance", "price": 92.0, "dividend": 3.85 },
-  { "symbol": "HO", "name": "Thales", "price": 166.7, "dividend": 3.7 },
-  { "symbol": "TTE", "name": "TotalEnergies", "price": 61.3, "dividend": 3.4 },
-  { "symbol": "URW", "name": "Unibail-Rodamco-Westfield", "price": 77.5, "dividend": 3.5 },
-  { "symbol": "VIE", "name": "Veolia", "price": 29.1, "dividend": 1.4 },
-  { "symbol": "DG", "name": "Vinci", "price": 112.8, "dividend": 4.5 },
-  { "symbol": "VIV", "name": "Vivendi", "price": 9.6, "dividend": 0.25 },
-  { "symbol": "WLN", "name": "Worldline", "price": 7.4, "dividend": 0.0 }
+  {
+    "symbol": "AI",
+    "name": "Air Liquide",
+    "price": 163.4,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.3,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.3,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.3,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.3,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.3,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "AIR",
+    "name": "Airbus",
+    "price": 154.2,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "ALO",
+    "name": "Alstom",
+    "price": 21.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "MT",
+    "name": "ArcelorMittal",
+    "price": 27.6,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.5,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.5,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.5,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.5,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.5,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "CS",
+    "name": "AXA",
+    "price": 34.7,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.98,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.98,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.98,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.98,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.98,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "BNP",
+    "name": "BNP Paribas",
+    "price": 68.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 4.6,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 4.6,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 4.6,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 4.6,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 4.6,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "EN",
+    "name": "Bouygues",
+    "price": 33.2,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "CAP",
+    "name": "Capgemini",
+    "price": 174.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.4,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.4,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.4,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.4,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.4,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "CA",
+    "name": "Carrefour",
+    "price": 14.6,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.92,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.92,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.92,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.92,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.92,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "ACA",
+    "name": "Crédit Agricole",
+    "price": 15.3,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.1,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.1,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.1,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.1,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.1,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "BN",
+    "name": "Danone",
+    "price": 63.9,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2.15,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2.15,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2.15,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2.15,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2.15,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "DSY",
+    "name": "Dassault Systèmes",
+    "price": 36.2,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.25,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.25,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.25,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.25,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.25,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "EDEN",
+    "name": "Edenred",
+    "price": 41.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.1,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.1,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.1,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.1,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.1,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "EL",
+    "name": "EssilorLuxottica",
+    "price": 211,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.95,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.95,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.95,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.95,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.95,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "ERF",
+    "name": "Eurofins Scientific",
+    "price": 56.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.6,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.6,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.6,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.6,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.6,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "RMS",
+    "name": "Hermès",
+    "price": 2260,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 25,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 25,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 25,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 25,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 25,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "KER",
+    "name": "Kering",
+    "price": 252,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 6,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 6,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 6,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 6,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 6,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "OR",
+    "name": "L'Oréal",
+    "price": 372,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 7,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 7,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 7,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 7,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 7,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "LR",
+    "name": "Legrand",
+    "price": 95.6,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2.1,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2.1,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2.1,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2.1,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2.1,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "MC",
+    "name": "LVMH",
+    "price": 638,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 13,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 13,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 13,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 13,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 13,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "ML",
+    "name": "Michelin",
+    "price": 34.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.35,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.35,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.35,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.35,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.35,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "ORA",
+    "name": "Orange",
+    "price": 10.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.75,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.75,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.75,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.75,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.75,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "RI",
+    "name": "Pernod Ricard",
+    "price": 121.4,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 4.7,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 4.7,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 4.7,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 4.7,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 4.7,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "PUB",
+    "name": "Publicis Groupe",
+    "price": 102.6,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.6,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.6,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.6,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.6,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.6,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "RNO",
+    "name": "Renault",
+    "price": 46.3,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.85,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.85,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.85,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.85,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.85,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "SAF",
+    "name": "Safran",
+    "price": 218.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2.2,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2.2,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2.2,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2.2,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2.2,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "SGO",
+    "name": "Saint-Gobain",
+    "price": 88.4,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 2.1,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 2.1,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 2.1,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 2.1,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 2.1,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "SAN",
+    "name": "Sanofi",
+    "price": 97.2,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.76,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.76,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.76,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.76,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.76,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "SU",
+    "name": "Schneider Electric",
+    "price": 234,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.9,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.9,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.9,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.9,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.9,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "GLE",
+    "name": "Société Générale",
+    "price": 29.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.7,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.7,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.7,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.7,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.7,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "STLAP",
+    "name": "Stellantis",
+    "price": 21.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.55,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.55,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.55,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.55,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.55,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "STMPA",
+    "name": "STMicroelectronics",
+    "price": 27.4,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.36,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.36,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.36,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.36,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.36,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "TEP",
+    "name": "Teleperformance",
+    "price": 92,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.85,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.85,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.85,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.85,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.85,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "HO",
+    "name": "Thales",
+    "price": 166.7,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.7,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.7,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.7,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.7,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.7,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "TTE",
+    "name": "TotalEnergies",
+    "price": 61.3,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.4,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.4,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.4,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.4,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.4,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "URW",
+    "name": "Unibail-Rodamco-Westfield",
+    "price": 77.5,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 3.5,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 3.5,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 3.5,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 3.5,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 3.5,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "VIE",
+    "name": "Veolia",
+    "price": 29.1,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 1.4,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 1.4,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 1.4,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 1.4,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 1.4,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "DG",
+    "name": "Vinci",
+    "price": 112.8,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 4.5,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 4.5,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 4.5,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 4.5,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 4.5,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "VIV",
+    "name": "Vivendi",
+    "price": 9.6,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0.25,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0.25,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0.25,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0.25,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0.25,
+        "year": 2026
+      }
+    ]
+  },
+  {
+    "symbol": "WLN",
+    "name": "Worldline",
+    "price": 7.4,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-20",
+        "amount": 0,
+        "year": 2022
+      },
+      {
+        "paymentDate": "2023-05-20",
+        "amount": 0,
+        "year": 2023
+      },
+      {
+        "paymentDate": "2024-05-20",
+        "amount": 0,
+        "year": 2024
+      },
+      {
+        "paymentDate": "2025-05-20",
+        "amount": 0,
+        "year": 2025
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "amount": 0,
+        "year": 2026
+      }
+    ]
+  }
 ]
