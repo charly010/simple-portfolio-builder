@@ -163,7 +163,7 @@ export default function App() {
           <span className="brand-mark">P.</span>
           <span>portefeuille<span className="brand-accent">.</span></span>
         </a>
-        <span className="market-pill"><span /> Simulation CAC 40</span>
+        <span className="market-pill"><span /> Simulation</span>
       </header>
 
       <section className="market-section" aria-labelledby="market-title">

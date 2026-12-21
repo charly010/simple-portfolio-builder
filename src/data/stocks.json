@@ -45,19 +45,22 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.airliquide.com/fr/actionnaires/investisseurs-analystes/investir-air-liquide"
+    "dividendSourceUrl": "https://www.airliquide.com/fr/actionnaires/investisseurs-analystes/investir-air-liquide",
+    "sector": "Materials"
   },
   {
     "symbol": "AIR",
     "name": "Airbus",
     "price": 154.2,
-    "dividends": []
+    "dividends": [],
+    "sector": "Industrials"
   },
   {
     "symbol": "MT",
     "name": "ArcelorMittal",
     "price": 27.6,
-    "dividends": []
+    "dividends": [],
+    "sector": "Materials"
   },
   {
     "symbol": "CS",
@@ -100,7 +103,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.axa.com/fr/investisseurs/dividendes"
+    "dividendSourceUrl": "https://www.axa.com/fr/investisseurs/dividendes",
+    "sector": "Financials"
   },
   {
     "symbol": "BNP",
@@ -157,14 +161,15 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://invest.bnpparibas/action-bnp-paribas"
+    "dividendSourceUrl": "https://invest.bnpparibas/action-bnp-paribas",
+    "sector": "Financials"
   },
   {
     "symbol": "EN",
     "name": "Bouygues",
     "price": 33.2,
     "dividends": [
-{
+      {
         "paymentDate": "2022-05-05",
         "amount": 1.8,
         "year": 2022,
@@ -200,25 +205,29 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.bouygues.com/dividende/"
+    "dividendSourceUrl": "https://www.bouygues.com/dividende/",
+    "sector": "Industrials"
   },
   {
     "symbol": "CAP",
     "name": "Capgemini",
     "price": 174.8,
-    "dividends": []
+    "dividends": [],
+    "sector": "Technology"
   },
   {
     "symbol": "CA",
     "name": "Carrefour",
     "price": 14.6,
-    "dividends": []
+    "dividends": [],
+    "sector": "Consumer Staples"
   },
   {
     "symbol": "ACA",
     "name": "Crédit Agricole",
     "price": 15.3,
-    "dividends": []
+    "dividends": [],
+    "sector": "Financials"
   },
   {
     "symbol": "BN",
@@ -261,31 +270,36 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.danone.com/fr/investisseurs/comprendre-danone/laction-danone.html#dividend"
+    "dividendSourceUrl": "https://www.danone.com/fr/investisseurs/comprendre-danone/laction-danone.html#dividend",
+    "sector": "Consumer Staples"
   },
   {
     "symbol": "DSY",
     "name": "Dassault Systèmes",
     "price": 36.2,
-    "dividends": []
+    "dividends": [],
+    "sector": "Technology"
   },
   {
     "symbol": "EDEN",
     "name": "Edenred",
     "price": 41.5,
-    "dividends": []
+    "dividends": [],
+    "sector": "Financials"
   },
   {
     "symbol": "EL",
     "name": "EssilorLuxottica",
     "price": 211,
-    "dividends": []
+    "dividends": [],
+    "sector": "Health Care"
   },
   {
     "symbol": "ERF",
     "name": "Eurofins Scientific",
     "price": 56.8,
-    "dividends": []
+    "dividends": [],
+    "sector": "Health Care"
   },
   {
     "symbol": "RMS",
@@ -377,13 +391,15 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://finance.hermes.com/fr/action-et-dividendes/?ref=lemediadelinvestisseur.fr"
+    "dividendSourceUrl": "https://finance.hermes.com/fr/action-et-dividendes/?ref=lemediadelinvestisseur.fr",
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "KER",
     "name": "Kering",
     "price": 252,
-    "dividends": []
+    "dividends": [],
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "OR",
@@ -398,7 +414,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.loreal-finance.com/fr/guide-actionnaire-2026/fr/article/4/"
+    "dividendSourceUrl": "https://www.loreal-finance.com/fr/guide-actionnaire-2026/fr/article/4/",
+    "sector": "Consumer Staples"
   },
   {
     "symbol": "LR",
@@ -441,7 +458,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.legrand.com/fr/investisseurs-et-actionnaires/espace-actionnaires"
+    "dividendSourceUrl": "https://www.legrand.com/fr/investisseurs-et-actionnaires/espace-actionnaires",
+    "sector": "Industrials"
   },
   {
     "symbol": "MC",
@@ -512,7 +530,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.lvmh.com/fr/actionnaires/lvmh_en_bourse"
+    "dividendSourceUrl": "https://www.lvmh.com/fr/actionnaires/lvmh_en_bourse",
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "ML",
@@ -548,7 +567,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.michelin.com/investisseurs/bourse/dividende-actions"
+    "dividendSourceUrl": "https://www.michelin.com/investisseurs/bourse/dividende-actions",
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "ORA",
@@ -612,7 +632,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.orange.com/fr/finance/laction-orange/action-dividende-et-consensus"
+    "dividendSourceUrl": "https://www.orange.com/fr/finance/laction-orange/action-dividende-et-consensus",
+    "sector": "Telecommunications"
   },
   {
     "symbol": "RI",
@@ -683,31 +704,36 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.pernod-ricard.com/fr/investisseurs/cours-de-l-action-et-informations-sur-la-dette"
+    "dividendSourceUrl": "https://www.pernod-ricard.com/fr/investisseurs/cours-de-l-action-et-informations-sur-la-dette",
+    "sector": "Consumer Staples"
   },
   {
     "symbol": "PUB",
     "name": "Publicis Groupe",
     "price": 102.6,
-    "dividends": []
+    "dividends": [],
+    "sector": "Communication Services"
   },
   {
     "symbol": "RNO",
     "name": "Renault",
     "price": 46.3,
-    "dividends": []
+    "dividends": [],
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "SAF",
     "name": "Safran",
     "price": 218.5,
-    "dividends": []
+    "dividends": [],
+    "sector": "Industrials"
   },
   {
     "symbol": "SGO",
     "name": "Saint-Gobain",
     "price": 88.4,
-    "dividends": []
+    "dividends": [],
+    "sector": "Industrials"
   },
   {
     "symbol": "SAN",
@@ -750,7 +776,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.sanofi.com/en/investors/sanofi-share-and-adrs/dividend"
+    "dividendSourceUrl": "https://www.sanofi.com/en/investors/sanofi-share-and-adrs/dividend",
+    "sector": "Health Care"
   },
   {
     "symbol": "SU",
@@ -793,13 +820,15 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.se.com/ww/fr/about-us/investor-relations/share-information/dividend/"
+    "dividendSourceUrl": "https://www.se.com/ww/fr/about-us/investor-relations/share-information/dividend/",
+    "sector": "Industrials"
   },
   {
     "symbol": "GLE",
     "name": "Société Générale",
     "price": 29.8,
-    "dividends": []
+    "dividends": [],
+    "sector": "Financials"
   },
   {
     "symbol": "STLAP",
@@ -835,7 +864,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.stellantis.com/fr/finance/informations-bourse-et-actionnaires/distribution-information/2025-ordinary-distribution"
+    "dividendSourceUrl": "https://www.stellantis.com/fr/finance/informations-bourse-et-actionnaires/distribution-information/2025-ordinary-distribution",
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "STMPA",
@@ -995,19 +1025,22 @@
         "currency": "USD"
       }
     ],
-    "dividendSourceUrl": "https://investors.st.com/stock-bond/dividends"
+    "dividendSourceUrl": "https://investors.st.com/stock-bond/dividends",
+    "sector": "Technology"
   },
   {
     "symbol": "TEP",
     "name": "Teleperformance",
     "price": 92,
-    "dividends": []
+    "dividends": [],
+    "sector": "Industrials"
   },
   {
     "symbol": "HO",
     "name": "Thales",
     "price": 166.7,
-    "dividends": []
+    "dividends": [],
+    "sector": "Industrials"
   },
   {
     "symbol": "TTE",
@@ -1135,19 +1168,21 @@
       },
       {
         "paymentDate": "2026-10-02",
-        "amount": 0.90,
+        "amount": 0.9,
         "year": 2026,
         "fiscalYear": 2026,
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://totalenergies.com/fr/actionnaires/action-et-dividende/dividende"
+    "dividendSourceUrl": "https://totalenergies.com/fr/actionnaires/action-et-dividende/dividende",
+    "sector": "Energy"
   },
   {
     "symbol": "URW",
     "name": "Unibail-Rodamco-Westfield",
     "price": 77.5,
-    "dividends": []
+    "dividends": [],
+    "sector": "Real Estate"
   },
   {
     "symbol": "VIE",
@@ -1183,7 +1218,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.veolia.com/fr/groupe/finance/actionnaires/tout-sur-l-action/dividende"
+    "dividendSourceUrl": "https://www.veolia.com/fr/groupe/finance/actionnaires/tout-sur-l-action/dividende",
+    "sector": "Utilities"
   },
   {
     "symbol": "DG",
@@ -1271,7 +1307,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.vinci.com/finances/action/dividendes"
+    "dividendSourceUrl": "https://www.vinci.com/finances/action/dividendes",
+    "sector": "Industrials"
   },
   {
     "symbol": "VIV",
@@ -1307,7 +1344,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://vivendi.com/actionnaires-investisseurs/l-action-vivendi/"
+    "dividendSourceUrl": "https://vivendi.com/actionnaires-investisseurs/l-action-vivendi/",
+    "sector": "Communication Services"
   },
   {
     "symbol": "RUB",
@@ -1364,7 +1402,8 @@
         "type": "special"
       }
     ],
-    "dividendSourceUrl": "https://www.rubis.fr/investisseurs/action-rubis/#dividende"
+    "dividendSourceUrl": "https://www.rubis.fr/investisseurs/action-rubis/#dividende",
+    "sector": "Energy"
   },
   {
     "symbol": "GTT",
@@ -1442,13 +1481,15 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.gtt.fr/fr/finance/action-gtt/dividendes"
+    "dividendSourceUrl": "https://www.gtt.fr/fr/finance/action-gtt/dividendes",
+    "sector": "Energy"
   },
   {
     "symbol": "AMUN",
     "name": "Amundi",
     "price": null,
-    "dividends": []
+    "dividends": [],
+    "sector": "Financials"
   },
   {
     "symbol": "SCR",
@@ -1491,7 +1532,8 @@
         "type": "normal"
       }
     ],
-    "dividendSourceUrl": "https://www.scor.com/fr/evenements/assemblee-generale-mixte-2025"
+    "dividendSourceUrl": "https://www.scor.com/fr/evenements/assemblee-generale-mixte-2025",
+    "sector": "Financials"
   },
   {
     "symbol": "IPS",
@@ -1533,7 +1575,8 @@
         "fiscalYear": 2025,
         "type": "normal"
       }
-      ],
-    "dividendSourceUrl": "https://www.ipsos.com/fr-fr/investisseurs/actionnaires"
+    ],
+    "dividendSourceUrl": "https://www.ipsos.com/fr-fr/investisseurs/actionnaires",
+    "sector": "Communication Services"
   }
 ]
