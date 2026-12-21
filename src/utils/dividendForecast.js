@@ -4,6 +4,7 @@ export function createDividendProjections(stocks, historyYears, forecastYears) {
 
   stocks.forEach((stock) => {
     const annualTotalsByCurrency = new Map();
+    const latestPaymentYearByCurrency = new Map();
 
     stock.dividends
       .filter((dividend) => dividend.type === "normal")
@@ -20,40 +21,42 @@ export function createDividendProjections(stocks, historyYears, forecastYears) {
           year,
           (annualTotals.get(year) ?? 0) + dividend.amount,
         );
+        if (!latestPaymentYearByCurrency.has(currency)) {
+          latestPaymentYearByCurrency.set(currency, new Map());
+        }
+        const latestPaymentYears = latestPaymentYearByCurrency.get(currency);
+        latestPaymentYears.set(
+          year,
+          Math.max(latestPaymentYears.get(year) ?? dividend.year, dividend.year),
+        );
       });
 
     const projections = {};
     for (const [currency, annualTotals] of annualTotalsByCurrency) {
-      const growthRates = [];
-      for (let index = 1; index < orderedHistoryYears.length; index += 1) {
-        const previousYear = orderedHistoryYears[index - 1];
-        const currentYear = orderedHistoryYears[index];
-        const previousAmount = annualTotals.get(previousYear);
-        const currentAmount = annualTotals.get(currentYear);
-        if (
-          currentYear === previousYear + 1 &&
-          previousAmount > 0 &&
-          currentAmount > 0
-        ) {
-          growthRates.push(currentAmount / previousAmount - 1);
-        }
-      }
+      const observedYears = orderedHistoryYears.filter(
+        (year) => annualTotals.get(year) > 0,
+      );
+      if (observedYears.length === 0) continue;
 
-      const baseYear = [...orderedHistoryYears]
-        .reverse()
-        .find((year) => annualTotals.get(year) > 0);
-      if (baseYear === undefined) continue;
-
+      const firstYear = observedYears[0];
+      const baseYear = observedYears.at(-1);
+      const firstAmount = annualTotals.get(firstYear);
       const baseAmount = annualTotals.get(baseYear);
-      const averageGrowthRate =
-        growthRates.length > 0
-          ? growthRates.reduce((total, rate) => total + rate, 0) / growthRates.length
-          : 0;
+      const averageAnnualIncrease =
+        (baseAmount - firstAmount) / (baseYear - firstYear + 1);
+      const averageGrowthRate = Math.max(
+        -1,
+        averageAnnualIncrease / baseAmount,
+      );
+      const basePaymentYear =
+        latestPaymentYearByCurrency.get(currency).get(baseYear);
 
       forecastYears.forEach((year) => {
+        const yearsForward = year - basePaymentYear;
+        if (yearsForward <= 0) return;
         projections[year] ??= {};
         projections[year][currency] =
-          baseAmount * (1 + averageGrowthRate) ** (year - baseYear);
+          baseAmount * (1 + averageGrowthRate) ** yearsForward;
       });
     }
 

@@ -290,7 +290,7 @@ export default function App() {
               })}
             </div>
             <p className="disclaimer">
-              Estimation basée sur la moyenne des taux de croissance annuels des dividendes normaux des cinq derniers exercices complets. Les versements sont regroupés par exercice fiscal; les dividendes spéciaux sont exclus.
+              Estimation basée sur l’augmentation annuelle moyenne des dividendes normaux sur les cinq derniers exercices complets, rapportée au montant le plus récent. Les versements sont regroupés par exercice fiscal; les dividendes spéciaux sont exclus.
             </p>
           </div>
         </div>
