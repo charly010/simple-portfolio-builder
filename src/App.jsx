@@ -1,10 +1,27 @@
 import { useMemo, useState } from "react";
 import stocks from "./data/stocks.json";
+import { createDividendProjections } from "./utils/dividendForecast.js";
 
 const currencyFormatters = new Map();
+const stocksWithDividends = stocks.filter((stock) => stock.dividends.length > 0);
 const dividendYears = [
   ...new Set(stocks.flatMap((stock) => stock.dividends.map((entry) => entry.year))),
-].sort((a, b) => b - a);
+].sort((a, b) => a - b);
+const dividendFiscalYears = [
+  ...new Set(
+    stocks.flatMap((stock) =>
+      stock.dividends.map((entry) => entry.fiscalYear ?? entry.year),
+    ),
+  ),
+].sort((a, b) => a - b);
+const latestDividendYear = dividendYears.at(-1);
+const forecastYears =
+  latestDividendYear === undefined
+    ? []
+    : Array.from({ length: 5 }, (_, index) => latestDividendYear + index + 1);
+const dividendHistoryYears = dividendFiscalYears
+  .filter((year) => year < new Date().getFullYear())
+  .slice(-5);
 
 function formatCurrency(amount, currency = "EUR") {
   if (!currencyFormatters.has(currency)) {
@@ -27,6 +44,12 @@ function sumDividendsByCurrency(dividends) {
     return totals;
   }, {});
 }
+
+const normalDividendProjections = createDividendProjections(
+  stocks,
+  dividendHistoryYears,
+  forecastYears,
+);
 
 export default function App() {
   const [portfolio, setPortfolio] = useState({});
@@ -59,6 +82,15 @@ export default function App() {
           })),
       ),
     );
+  const forecastDividendForYear = (year) =>
+    holdings.reduce((totals, stock) => {
+      const projectedAmounts = normalDividendProjections.get(stock.symbol)?.[year] ?? {};
+      Object.entries(projectedAmounts).forEach(([currency, amount]) => {
+        totals[currency] =
+          (totals[currency] ?? 0) + amount * portfolio[stock.symbol];
+      });
+      return totals;
+    }, {});
 
   function changeQuantity(symbol, change) {
     setPortfolio((current) => {
@@ -92,14 +124,13 @@ export default function App() {
               Ajoutez des actions à votre portefeuille. Chaque ligne compte.
             </p>
           </div>
-          <div className="stock-count"><strong>{stocks.length}</strong><span>valeurs<br />françaises</span></div>
+          <div className="stock-count"><strong>{stocksWithDividends.length}</strong><span>valeurs<br />françaises</span></div>
         </div>
 
         <div className="stock-grid">
-          {stocks.map((stock) => {
+          {stocksWithDividends.map((stock) => {
             const quantity = portfolio[stock.symbol] ?? 0;
             const hasPrice = typeof stock.price === "number";
-            const latestDividendYear = dividendYears[0];
             const latestDividends = sumDividendsByCurrency(
               stock.dividends.filter((entry) => entry.year === latestDividendYear),
             );
@@ -230,6 +261,36 @@ export default function App() {
             </div>
             <p className="disclaimer">
               Simulation indicative basée sur des prix et dividendes fictifs. Ces montants ne sont pas des prévisions financières.
+            </p>
+          </div>
+
+          <div className="dividend-panel">
+            <div className="dividend-intro">
+              <span className="dividend-icon">↗</span>
+              <div>
+                <h3>Prévisions de dividendes</h3>
+                <p>Projection annuelle à portefeuille constant</p>
+              </div>
+            </div>
+            <div className="forecast-grid">
+              {forecastYears.map((year) => {
+                const totals = Object.entries(forecastDividendForYear(year));
+                return (
+                  <div className="forecast-year" key={year}>
+                    <span>{year}</span>
+                    {totals.length > 0 ? (
+                      totals.map(([currency, amount]) => (
+                        <strong key={currency}>{formatCurrency(amount, currency)}</strong>
+                      ))
+                    ) : (
+                      <strong>{formatCurrency(0)}</strong>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="disclaimer">
+              Estimation basée sur la moyenne des taux de croissance annuels des dividendes normaux des cinq derniers exercices complets. Les versements sont regroupés par exercice fiscal; les dividendes spéciaux sont exclus.
             </p>
           </div>
         </div>

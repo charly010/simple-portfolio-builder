@@ -731,28 +731,28 @@
     "dividends": [
       {
         "paymentDate": null,
-        "amount": null,
+        "amount": 2.9,
         "year": 2022,
         "fiscalYear": 2021,
         "type": "normal"
       },
       {
         "paymentDate": null,
-        "amount": null,
+        "amount": 3.15,
         "year": 2023,
         "fiscalYear": 2022,
         "type": "normal"
       },
       {
         "paymentDate": null,
-        "amount": null,
+        "amount": 3.5,
         "year": 2024,
         "fiscalYear": 2023,
         "type": "normal"
       },
       {
         "paymentDate": null,
-        "amount": null,
+        "amount": 3.9,
         "year": 2025,
         "fiscalYear": 2024,
         "type": "normal"
@@ -1103,6 +1103,13 @@
         "amount": 0.85,
         "year": 2026,
         "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-10-02",
+        "amount": 0.90,
+        "year": 2026,
+        "fiscalYear": 2026,
         "type": "normal"
       }
     ],
@@ -1457,5 +1464,48 @@
       }
     ],
     "dividendSourceUrl": "https://www.scor.com/fr/evenements/assemblee-generale-mixte-2025"
+  },
+  {
+    "symbol": "IPS",
+    "name": "Ipsos",
+    "price": null,
+    "dividends": [
+      {
+        "paymentDate": "2022-07-05",
+        "amount": 1.15,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-07-05",
+        "amount": 1.35,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-07-03",
+        "amount": 1.65,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-07-03",
+        "amount": 1.85,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-07-03",
+        "amount": 2.0,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+      ],
+    "dividendSourceUrl": "https://www.ipsos.com/fr-fr/investisseurs/actionnaires"
   }
 ]
