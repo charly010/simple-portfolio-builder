@@ -164,6 +164,34 @@
     "name": "Bouygues",
     "price": 33.2,
     "dividends": [
+{
+        "paymentDate": "2022-05-05",
+        "amount": 1.8,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-05-05",
+        "amount": 1.8,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-03",
+        "amount": 1.9,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-07",
+        "amount": 2.0,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
       {
         "paymentDate": "2026-04-30",
         "amount": 2.1,

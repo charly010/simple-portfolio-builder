@@ -3,14 +3,24 @@ import stocks from "./data/stocks.json";
 import { createDividendProjections } from "./utils/dividendForecast.js";
 
 const currencyFormatters = new Map();
-const stocksWithDividends = stocks.filter((stock) => stock.dividends.length > 0);
+const getDisplayableDividends = (dividends) =>
+  dividends.filter((dividend) => dividend.type !== "special");
+const stocksWithDividends = stocks.filter(
+  (stock) => getDisplayableDividends(stock.dividends).length > 0,
+);
 const dividendYears = [
-  ...new Set(stocks.flatMap((stock) => stock.dividends.map((entry) => entry.year))),
+  ...new Set(
+    stocks.flatMap((stock) =>
+      getDisplayableDividends(stock.dividends).map((entry) => entry.year),
+    ),
+  ),
 ].sort((a, b) => a - b);
 const dividendFiscalYears = [
   ...new Set(
     stocks.flatMap((stock) =>
-      stock.dividends.map((entry) => entry.fiscalYear ?? entry.year),
+      getDisplayableDividends(stock.dividends).map(
+        (entry) => entry.fiscalYear ?? entry.year,
+      ),
     ),
   ),
 ].sort((a, b) => a - b);
@@ -53,6 +63,7 @@ const normalDividendProjections = createDividendProjections(
 
 export default function App() {
   const [portfolio, setPortfolio] = useState({});
+  const [quantityDrafts, setQuantityDrafts] = useState({});
   const holdings = useMemo(
     () => stocks.filter((stock) => portfolio[stock.symbol] > 0),
     [portfolio],
@@ -74,7 +85,7 @@ export default function App() {
   const dividendForYear = (year) =>
     sumDividendsByCurrency(
       holdings.flatMap((stock) =>
-        stock.dividends
+        getDisplayableDividends(stock.dividends)
           .filter((entry) => entry.year === year)
           .map((entry) => ({
             ...entry,
@@ -92,9 +103,9 @@ export default function App() {
       return totals;
     }, {});
 
-  function changeQuantity(symbol, change) {
+  function updateQuantity(symbol, getQuantity) {
     setPortfolio((current) => {
-      const quantity = Math.max(0, (current[symbol] ?? 0) + change);
+      const quantity = Math.max(0, getQuantity(current[symbol] ?? 0));
       const next = { ...current };
       if (quantity === 0) {
         delete next[symbol];
@@ -103,6 +114,46 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  function changeQuantity(symbol, change) {
+    updateQuantity(symbol, (quantity) => quantity + change);
+    setQuantityDrafts((current) => {
+      const next = { ...current };
+      delete next[symbol];
+      return next;
+    });
+  }
+
+  function handleQuantityInput(symbol, value) {
+    setQuantityDrafts((current) => ({ ...current, [symbol]: value }));
+    const quantity = Number(value);
+    if (value !== "" && Number.isSafeInteger(quantity) && quantity >= 0) {
+      updateQuantity(symbol, () => quantity);
+    }
+  }
+
+  function finishQuantityInput(symbol) {
+    setQuantityDrafts((current) => {
+      const next = { ...current };
+      delete next[symbol];
+      return next;
+    });
+  }
+
+  function renderQuantityInput(stock, quantity) {
+    return (
+      <input
+        aria-label={`Quantité d’actions ${stock.name}`}
+        type="number"
+        min="0"
+        step="1"
+        inputMode="numeric"
+        value={quantityDrafts[stock.symbol] ?? quantity}
+        onChange={(event) => handleQuantityInput(stock.symbol, event.target.value)}
+        onBlur={() => finishQuantityInput(stock.symbol)}
+      />
+    );
   }
 
   return (
@@ -132,7 +183,9 @@ export default function App() {
             const quantity = portfolio[stock.symbol] ?? 0;
             const hasPrice = typeof stock.price === "number";
             const latestDividends = sumDividendsByCurrency(
-              stock.dividends.filter((entry) => entry.year === latestDividendYear),
+              getDisplayableDividends(stock.dividends).filter(
+                (entry) => entry.year === latestDividendYear,
+              ),
             );
             const latestDividendText = Object.entries(latestDividends)
               .map(([currency, amount]) => formatCurrency(amount, currency))
@@ -158,7 +211,7 @@ export default function App() {
                       disabled={quantity === 0}
                       aria-label={`Retirer une action ${stock.name}`}
                     >−</button>
-                    <span>{quantity}</span>
+                    {renderQuantityInput(stock, quantity)}
                     <button
                       type="button"
                       onClick={() => changeQuantity(stock.symbol, 1)}
@@ -198,7 +251,7 @@ export default function App() {
             <div className="empty-portfolio">
               <span className="empty-icon">＋</span>
               <p>Votre portefeuille commence ici.</p>
-              <span>Utilisez les boutons + sur les actions pour les ajouter.</span>
+              <span>Utilisez les boutons + ou saisissez la quantité souhaitée sur une action.</span>
             </div>
           ) : (
             <div className="holdings-list">

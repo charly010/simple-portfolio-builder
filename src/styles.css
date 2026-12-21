@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 button, a { font: inherit; }
-button:focus-visible, a:focus-visible { outline: 3px solid #78bc96; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #78bc96; outline-offset: 3px; }
 
 .app-shell { min-height: 100vh; }
 .topbar {
@@ -131,7 +131,19 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .quantity-control button:hover:not(:disabled) { color: #fff; background: var(--green); border-color: var(--green); }
 .quantity-control button:disabled { color: #bec5bf; cursor: not-allowed; }
-.quantity-control > span { min-width: 12px; text-align: center; color: #46534b; font-size: 11px; font-weight: 600; }
+.quantity-control input {
+  width: 46px;
+  height: 25px;
+  padding: 0 3px;
+  border: 1px solid #dfe6df;
+  border-radius: 6px;
+  color: #46534b;
+  background: #fff;
+  text-align: center;
+  font: 600 11px "DM Sans", sans-serif;
+}
+.quantity-control input::-webkit-inner-spin-button,
+.quantity-control input::-webkit-outer-spin-button { margin: 0; appearance: none; }
 
 .portfolio-section {
   min-height: 50vh;
@@ -208,11 +220,13 @@ h1, h2, h3, p { margin-top: 0; }
   .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .stock-card { padding: 11px 10px; }
   .stock-card h2 { min-height: 34px; font-size: 11px; }
-  .stock-card-bottom { align-items: flex-end; }
+  .stock-card-bottom { align-items: flex-start; flex-direction: column; }
   .stock-card-bottom strong { font-size: 12px; }
   .stock-dividend { font-size: 8px; }
   .quantity-control { gap: 3px; }
   .quantity-control button { width: 23px; height: 23px; }
+  .quantity-control input { height: 23px; }
+  .stock-card .quantity-control { align-self: flex-end; }
   .portfolio-section { padding: 28px 18px 35px; }
   .portfolio-heading h2 { font-size: 22px; }
   .portfolio-total strong { font-size: 18px; }
