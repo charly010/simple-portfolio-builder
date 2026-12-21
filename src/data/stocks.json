@@ -304,7 +304,7 @@
   {
     "symbol": "RMS",
     "name": "Hermès",
-    "price": 2260,
+    "price": 1200,
     "dividends": [
       {
         "paymentDate": "2022-02-23",
@@ -420,7 +420,7 @@
   {
     "symbol": "LR",
     "name": "Legrand",
-    "price": 95.6,
+    "price": 130,
     "dividends": [
       {
         "paymentDate": "2022-06-01",
@@ -464,7 +464,7 @@
   {
     "symbol": "MC",
     "name": "LVMH",
-    "price": 638,
+    "price": 380,
     "dividends": [
       {
         "paymentDate": "2022-12-05",
@@ -638,7 +638,7 @@
   {
     "symbol": "RI",
     "name": "Pernod Ricard",
-    "price": 121.4,
+    "price": 69,
     "dividends": [
       {
         "paymentDate": "2022-07-08",
@@ -1350,7 +1350,7 @@
   {
     "symbol": "RUB",
     "name": "Rubis",
-    "price": null,
+    "price": 36,
     "dividends": [
       {
         "paymentDate": "2022-06-16",
@@ -1408,7 +1408,7 @@
   {
     "symbol": "GTT",
     "name": "GTT",
-    "price": null,
+    "price": 200,
     "dividends": [
       {
         "paymentDate": "2022-06-08",
@@ -1487,14 +1487,14 @@
   {
     "symbol": "AMUN",
     "name": "Amundi",
-    "price": null,
+    "price": 98,
     "dividends": [],
     "sector": "Financials"
   },
   {
     "symbol": "SCR",
     "name": "SCOR",
-    "price": null,
+    "price": 38,
     "dividends": [
       {
         "paymentDate": "2022-05-24",
@@ -1538,7 +1538,7 @@
   {
     "symbol": "IPS",
     "name": "Ipsos",
-    "price": null,
+    "price": 35,
     "dividends": [
       {
         "paymentDate": "2022-07-05",

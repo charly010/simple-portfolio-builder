@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import stocks from "./data/stocks.json";
-import { createDividendProjections } from "./utils/dividendForecast.js";
+import {
+  createAverageDividendIncreases,
+  createDividendProjections,
+} from "./utils/dividendForecast.js";
 
 const currencyFormatters = new Map();
 const getDisplayableDividends = (dividends) =>
@@ -60,10 +63,36 @@ const normalDividendProjections = createDividendProjections(
   dividendHistoryYears,
   forecastYears,
 );
+const averageDividendIncreases = createAverageDividendIncreases(
+  stocks,
+  dividendHistoryYears,
+);
+const sectorLabels = {
+  "Communication Services": "Services de communication",
+  "Consumer Discretionary": "Biens de consommation discrétionnaire",
+  "Consumer Staples": "Biens de consommation courante",
+  Energy: "Énergie",
+  Financials: "Finance",
+  "Health Care": "Santé",
+  Industrials: "Industrie",
+  Materials: "Matériaux",
+  "Real Estate": "Immobilier",
+  Telecommunications: "Télécommunications",
+  Technology: "Technologie",
+  Utilities: "Services aux collectivités",
+};
+
+function formatPercentage(rate) {
+  return new Intl.NumberFormat("fr-FR", {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(rate);
+}
 
 export default function App() {
   const [portfolio, setPortfolio] = useState({});
   const [quantityDrafts, setQuantityDrafts] = useState({});
+  const [selectedStock, setSelectedStock] = useState(null);
   const holdings = useMemo(
     () => stocks.filter((stock) => portfolio[stock.symbol] > 0),
     [portfolio],
@@ -102,6 +131,33 @@ export default function App() {
       });
       return totals;
     }, {});
+  const selectedStockHistory = selectedStock
+    ? [...getDisplayableDividends(selectedStock.dividends).reduce((years, entry) => {
+        const year = entry.fiscalYear ?? entry.year;
+        years.set(year, [...(years.get(year) ?? []), entry]);
+        return years;
+      }, new Map())].sort(([yearA], [yearB]) => yearA - yearB)
+    : [];
+  const selectedStockProjections = selectedStock
+    ? normalDividendProjections.get(selectedStock.symbol) ?? {}
+    : {};
+  const selectedStockGrowthRates = selectedStock
+    ? averageDividendIncreases.get(selectedStock.symbol) ?? {}
+    : {};
+
+  useEffect(() => {
+    if (!selectedStock) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setSelectedStock(null);
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selectedStock]);
 
   function updateQuantity(symbol, getQuantity) {
     setPortfolio((current) => {
@@ -193,10 +249,22 @@ export default function App() {
             return (
               <article className={`stock-card ${quantity ? "is-selected" : ""}`} key={stock.symbol}>
                 <div className="stock-card-top">
-                  <span className="ticker">{stock.symbol.trim()}</span>
+                  <button
+                    className="stock-detail-trigger ticker-trigger"
+                    type="button"
+                    onClick={() => setSelectedStock(stock)}
+                    aria-label={`Voir le détail de ${stock.name} (${stock.symbol.trim()})`}
+                  >{stock.symbol.trim()}</button>
                   {quantity > 0 && <span className="selected-dot" aria-label="Dans le portefeuille" />}
                 </div>
-                <h2>{stock.name}</h2>
+                <h2>
+                  <button
+                    className="stock-detail-trigger stock-name-trigger"
+                    type="button"
+                    onClick={() => setSelectedStock(stock)}
+                    aria-label={`Voir le détail de ${stock.name}`}
+                  >{stock.name}</button>
+                </h2>
                 <div className="stock-card-bottom">
                   <div>
                     <strong className={hasPrice ? "" : "stock-price-unavailable"}>
@@ -224,6 +292,100 @@ export default function App() {
           })}
         </div>
       </section>
+
+      {selectedStock && (
+        <div
+          className="stock-modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedStock(null);
+          }}
+        >
+          <section
+            className="stock-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="stock-modal-title"
+          >
+            <header className="stock-modal-header">
+              <div>
+                <span className="stock-modal-symbol">{selectedStock.symbol.trim()}</span>
+                <h2 id="stock-modal-title">{selectedStock.name}</h2>
+                <p>{sectorLabels[selectedStock.sector] ?? selectedStock.sector ?? "Secteur non renseigné"}</p>
+              </div>
+              <button
+                className="stock-modal-close"
+                type="button"
+                onClick={() => setSelectedStock(null)}
+                aria-label="Fermer le détail"
+                autoFocus
+              >×</button>
+            </header>
+
+            <div className="stock-modal-content">
+              <div className="stock-detail-growth">
+                <span>Augmentation annuelle moyenne · 5 exercices</span>
+                {Object.entries(selectedStockGrowthRates).length > 0 ? (
+                  Object.entries(selectedStockGrowthRates).map(([currency, rate]) => (
+                    <strong key={currency}>
+                      {formatPercentage(rate)} <small>{currency}</small>
+                    </strong>
+                  ))
+                ) : (
+                  <strong>Indisponible</strong>
+                )}
+              </div>
+
+              <div className="stock-detail-columns">
+                <section className="stock-detail-section" aria-labelledby="stock-history-title">
+                  <h3 id="stock-history-title">Historique des dividendes</h3>
+                  {selectedStockHistory.length > 0 ? (
+                    <div className="stock-detail-list">
+                      {selectedStockHistory.map(([year, dividends]) => (
+                        <div className="stock-detail-row" key={year}>
+                          <span>{year}</span>
+                          <div>
+                            {Object.entries(sumDividendsByCurrency(dividends)).map(([currency, amount]) => (
+                              <strong key={currency}>{formatCurrency(amount, currency)} <small>/ action</small></strong>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="stock-detail-empty">Aucun historique de dividende disponible.</p>
+                  )}
+                </section>
+
+                <section className="stock-detail-section" aria-labelledby="stock-forecast-title">
+                  <h3 id="stock-forecast-title">Prévisions de dividendes</h3>
+                  {forecastYears.some((year) => selectedStockProjections[year]) ? (
+                    <div className="stock-detail-list">
+                      {forecastYears.map((year) => {
+                        const amounts = selectedStockProjections[year];
+                        return amounts ? (
+                          <div className="stock-detail-row" key={year}>
+                            <span>{year}</span>
+                            <div>
+                              {Object.entries(amounts).map(([currency, amount]) => (
+                                <strong key={currency}>{formatCurrency(amount, currency)} <small>/ action</small></strong>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null;
+                      })}
+                    </div>
+                  ) : (
+                    <p className="stock-detail-empty">Pas de prévision disponible pour cette valeur.</p>
+                  )}
+                </section>
+              </div>
+              <p className="stock-modal-disclaimer">
+                Les prévisions sont indicatives, établies à partir de l’historique des dividendes normaux. Les dividendes spéciaux sont exclus.
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
 
       <section className="portfolio-section" aria-labelledby="portfolio-title">
         <div className="portfolio-inner">

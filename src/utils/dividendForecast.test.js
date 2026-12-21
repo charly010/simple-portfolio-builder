@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDividendProjections } from "./dividendForecast.js";
+import {
+  createAverageDividendIncreases,
+  createDividendProjections,
+} from "./dividendForecast.js";
 
 test("projects the five-year average increase from the last payment year", () => {
   const stock = {
@@ -23,4 +26,9 @@ test("projects the five-year average increase from the last payment year", () =>
   assert.ok(
     Math.abs(projections.get("IPS")[2027].EUR - 2.17) < 1e-10,
   );
+  const averageIncreases = createAverageDividendIncreases(
+    [stock],
+    [2021, 2022, 2023, 2024, 2025],
+  );
+  assert.equal(averageIncreases.get("IPS").EUR, 0.085);
 });
