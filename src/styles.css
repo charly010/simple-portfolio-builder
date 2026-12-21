@@ -112,7 +112,8 @@ h1, h2, h3, p { margin-top: 0; }
 .stock-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
 .stock-card-bottom > div:first-child { min-width: 0; }
 .stock-card-bottom strong { display: block; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.stock-dividend { display: block; margin-top: 3px; color: #8a938c; font-size: 9px; white-space: nowrap; }
+.stock-card-bottom strong.stock-price-unavailable { font-size: 10px; white-space: normal; }
+.stock-dividend { display: block; margin-top: 3px; color: #8a938c; font-size: 9px; }
 .quantity-control { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .quantity-control button {
   width: 25px;

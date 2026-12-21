@@ -3,7 +3,49 @@
     "symbol": "AI",
     "name": "Air Liquide",
     "price": 163.4,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-05-18",
+        "exDividendDate": "2022-05-16",
+        "amount": 2.75,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-05-17",
+        "exDividendDate": "2023-05-15",
+        "amount": 2.9,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-22",
+        "exDividendDate": "2024-05-20",
+        "amount": 2.9,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-21",
+        "exDividendDate": "2025-05-19",
+        "amount": 3.3,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-05-20",
+        "exDividendDate": "2026-05-18",
+        "amount": 3.7,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.airliquide.com/fr/actionnaires/investisseurs-analystes/investir-air-liquide"
   },
   {
     "symbol": "AIR",
@@ -64,7 +106,58 @@
     "symbol": "BNP",
     "name": "BNP Paribas",
     "price": 68.5,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": null,
+        "amount": 3.67,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 3.9,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 4.6,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 4.79,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 2.59,
+        "year": 2025,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 2.57,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": 3.23,
+        "year": 2026,
+        "fiscalYear": 2026,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://invest.bnpparibas/action-bnp-paribas"
   },
   {
     "symbol": "EN",
@@ -103,7 +196,44 @@
     "symbol": "BN",
     "name": "Danone",
     "price": 63.9,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-05-12",
+        "amount": 1.94,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-05-11",
+        "amount": 2.0,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-07",
+        "amount": 2.1,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-07",
+        "amount": 2.15,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-05-06",
+        "amount": 2.25,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.danone.com/fr/investisseurs/comprendre-danone/laction-danone.html#dividend"
   },
   {
     "symbol": "DSY",
@@ -133,7 +263,93 @@
     "symbol": "RMS",
     "name": "Hermès",
     "price": 2260,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-02-23",
+        "amount": 2.5,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2022-04-27",
+        "amount": 5.5,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-02-22",
+        "amount": 3.5,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-04-27",
+        "amount": 9.5,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-02-15",
+        "amount": 3.5,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-06",
+        "amount": 11.5,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-06",
+        "amount": 10.0,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "special"
+      },
+      {
+        "paymentDate": "2025-02-19",
+        "amount": 3.5,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-07",
+        "amount": 12.5,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-07",
+        "amount": 10.0,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "special"
+      },
+      {
+        "paymentDate": "2026-02-18",
+        "amount": 5.0,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-04-23",
+        "amount": 13.0,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://finance.hermes.com/fr/action-et-dividendes/?ref=lemediadelinvestisseur.fr"
   },
   {
     "symbol": "KER",
@@ -160,7 +376,44 @@
     "symbol": "LR",
     "name": "Legrand",
     "price": 95.6,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-06-01",
+        "amount": 1.65,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-06",
+        "amount": 1.9,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-06-04",
+        "amount": 2.09,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-06-02",
+        "amount": 2.2,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-06-02",
+        "amount": 2.38,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.legrand.com/fr/investisseurs-et-actionnaires/espace-actionnaires"
   },
   {
     "symbol": "MC",
@@ -475,7 +728,44 @@
     "symbol": "SU",
     "name": "Schneider Electric",
     "price": 234,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": null,
+        "amount": null,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": null,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": null,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": null,
+        "amount": null,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-05-13",
+        "amount": 4.2,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.se.com/ww/fr/about-us/investor-relations/share-information/dividend/"
   },
   {
     "symbol": "GLE",
@@ -708,7 +998,7 @@
         "amount": 1.0,
         "year": 2022,
         "fiscalYear": 2022,
-        "type": "exceptionnel"
+        "type": "special"
       },
       {
         "paymentDate": "2023-01-12",
@@ -864,7 +1154,89 @@
     "symbol": "DG",
     "name": "Vinci",
     "price": 112.8,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-04-28",
+        "exDividendDate": "2022-04-26",
+        "amount": 2.25,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2022-11-17",
+        "exDividendDate": "2022-11-15",
+        "amount": 1.0,
+        "year": 2022,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-04-27",
+        "exDividendDate": "2023-04-25",
+        "amount": 3.0,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-11-16",
+        "exDividendDate": "2023-11-14",
+        "amount": 1.05,
+        "year": 2023,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-04-25",
+        "exDividendDate": "2024-04-23",
+        "amount": 3.45,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-10-17",
+        "exDividendDate": "2024-10-15",
+        "amount": 1.05,
+        "year": 2024,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-04-24",
+        "exDividendDate": "2025-04-22",
+        "amount": 3.7,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-10-16",
+        "exDividendDate": "2025-10-14",
+        "amount": 1.05,
+        "year": 2025,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-04-23",
+        "exDividendDate": "2026-04-21",
+        "amount": 3.95,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-10-15",
+        "exDividendDate": "2026-10-13",
+        "amount": 1.1,
+        "year": 2026,
+        "fiscalYear": 2026,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.vinci.com/finances/action/dividendes"
   },
   {
     "symbol": "VIV",
@@ -906,7 +1278,58 @@
     "symbol": "RUB",
     "name": "Rubis",
     "price": null,
-    "dividends": []
+    "dividends": [
+      {
+        "paymentDate": "2022-06-16",
+        "amount": 1.86,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-15",
+        "amount": 1.92,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-06-18",
+        "amount": 1.98,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-11-08",
+        "amount": 0.75,
+        "year": 2024,
+        "fiscalYear": 2024,
+        "type": "special"
+      },
+      {
+        "paymentDate": "2025-06-19",
+        "amount": 2.03,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-06-18",
+        "amount": 2.07,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-12-16",
+        "amount": 1.5,
+        "year": 2026,
+        "fiscalYear": 2026,
+        "type": "special"
+      }
+    ],
+    "dividendSourceUrl": "https://www.rubis.fr/investisseurs/action-rubis/#dividende"
   },
   {
     "symbol": "GTT",

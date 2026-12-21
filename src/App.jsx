@@ -1,13 +1,32 @@
 import { useMemo, useState } from "react";
 import stocks from "./data/stocks.json";
 
-const euro = new Intl.NumberFormat("fr-FR", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 2,
-});
+const currencyFormatters = new Map();
+const dividendYears = [
+  ...new Set(stocks.flatMap((stock) => stock.dividends.map((entry) => entry.year))),
+].sort((a, b) => b - a);
 
-const dividendYears = [2026, 2025, 2024, 2023, 2022];
+function formatCurrency(amount, currency = "EUR") {
+  if (!currencyFormatters.has(currency)) {
+    currencyFormatters.set(
+      currency,
+      new Intl.NumberFormat("fr-FR", {
+        style: "currency",
+        currency,
+        maximumFractionDigits: 2,
+      }),
+    );
+  }
+  return currencyFormatters.get(currency).format(amount);
+}
+
+function sumDividendsByCurrency(dividends) {
+  return dividends.reduce((totals, dividend) => {
+    const currency = dividend.currency ?? "EUR";
+    totals[currency] = (totals[currency] ?? 0) + dividend.amount;
+    return totals;
+  }, {});
+}
 
 export default function App() {
   const [portfolio, setPortfolio] = useState({});
@@ -15,23 +34,31 @@ export default function App() {
     () => stocks.filter((stock) => portfolio[stock.symbol] > 0),
     [portfolio],
   );
+  const pricedHoldings = holdings.filter((stock) => typeof stock.price === "number");
+  const unpricedHoldings = holdings.filter((stock) => typeof stock.price !== "number");
   const totalShares = holdings.reduce(
     (total, stock) => total + portfolio[stock.symbol],
     0,
   );
-  const portfolioValue = holdings.reduce(
+  const portfolioValue = pricedHoldings.reduce(
     (total, stock) => total + stock.price * portfolio[stock.symbol],
     0,
   );
   const highestHoldingValue = Math.max(
     1,
-    ...holdings.map((stock) => stock.price * portfolio[stock.symbol]),
+    ...pricedHoldings.map((stock) => stock.price * portfolio[stock.symbol]),
   );
   const dividendForYear = (year) =>
-    holdings.reduce((total, stock) => {
-      const dividend = stock.dividends.find((entry) => entry.year === year);
-      return total + (dividend?.amount ?? 0) * portfolio[stock.symbol];
-    }, 0);
+    sumDividendsByCurrency(
+      holdings.flatMap((stock) =>
+        stock.dividends
+          .filter((entry) => entry.year === year)
+          .map((entry) => ({
+            ...entry,
+            amount: entry.amount * portfolio[stock.symbol],
+          })),
+      ),
+    );
 
   function changeQuantity(symbol, change) {
     setPortfolio((current) => {
@@ -65,13 +92,20 @@ export default function App() {
               Ajoutez des actions à votre portefeuille. Chaque ligne compte.
             </p>
           </div>
-          <div className="stock-count"><strong>40</strong><span>valeurs<br />françaises</span></div>
+          <div className="stock-count"><strong>{stocks.length}</strong><span>valeurs<br />françaises</span></div>
         </div>
 
         <div className="stock-grid">
           {stocks.map((stock) => {
             const quantity = portfolio[stock.symbol] ?? 0;
-            const latestDividend = stock.dividends.find((entry) => entry.year === 2026);
+            const hasPrice = typeof stock.price === "number";
+            const latestDividendYear = dividendYears[0];
+            const latestDividends = sumDividendsByCurrency(
+              stock.dividends.filter((entry) => entry.year === latestDividendYear),
+            );
+            const latestDividendText = Object.entries(latestDividends)
+              .map(([currency, amount]) => formatCurrency(amount, currency))
+              .join(" · ") || formatCurrency(0);
             return (
               <article className={`stock-card ${quantity ? "is-selected" : ""}`} key={stock.symbol}>
                 <div className="stock-card-top">
@@ -81,8 +115,10 @@ export default function App() {
                 <h2>{stock.name}</h2>
                 <div className="stock-card-bottom">
                   <div>
-                    <strong>{euro.format(stock.price)}</strong>
-                    <span className="stock-dividend">Div. {euro.format(latestDividend?.amount ?? 0)} / action</span>
+                    <strong className={hasPrice ? "" : "stock-price-unavailable"}>
+                      {hasPrice ? formatCurrency(stock.price) : "Cours indisponible"}
+                    </strong>
+                    <span className="stock-dividend">Div. {latestDividendText} / action</span>
                   </div>
                   <div className="quantity-control" aria-label={`${stock.name}, quantité ${quantity}`}>
                     <button
@@ -116,8 +152,14 @@ export default function App() {
               </p>
             </div>
             <div className="portfolio-total">
-              <span>Valeur totale estimée</span>
-              <strong>{euro.format(portfolioValue)}</strong>
+              <span>
+                {unpricedHoldings.length > 0
+                  ? "Valeur estimée (cours disponibles)"
+                  : "Valeur totale estimée"}
+              </span>
+              <strong>
+                {pricedHoldings.length > 0 ? formatCurrency(portfolioValue) : "—"}
+              </strong>
             </div>
           </div>
 
@@ -131,8 +173,9 @@ export default function App() {
             <div className="holdings-list">
               {holdings.map((stock) => {
                 const quantity = portfolio[stock.symbol];
-                const holdingValue = stock.price * quantity;
-                const share = holdingValue / highestHoldingValue;
+                const hasPrice = typeof stock.price === "number";
+                const holdingValue = hasPrice ? stock.price * quantity : null;
+                const share = hasPrice ? holdingValue / highestHoldingValue : 0;
                 return (
                   <article
                     className="holding-row"
@@ -144,10 +187,12 @@ export default function App() {
                       <span className="holding-name">{stock.name}</span>
                     </div>
                     <div className="weight-track" aria-label={`${quantity} action${quantity > 1 ? "s" : ""}`}>
-                      <span style={{ width: `${Math.max(14, share * 100)}%` }} />
+                      {hasPrice && <span style={{ width: `${Math.max(14, share * 100)}%` }} />}
                     </div>
                     <span className="holding-quantity">{quantity} act.</span>
-                    <strong className="holding-value">{euro.format(holdingValue)}</strong>
+                    <strong className="holding-value">
+                      {hasPrice ? formatCurrency(holdingValue) : "Cours indisponible"}
+                    </strong>
                     <div className="quantity-control compact" aria-label={`Modifier la quantité de ${stock.name}`}>
                       <button type="button" onClick={() => changeQuantity(stock.symbol, -1)} aria-label={`Retirer une action ${stock.name}`}>−</button>
                       <button type="button" onClick={() => changeQuantity(stock.symbol, 1)} aria-label={`Ajouter une action ${stock.name}`}>+</button>
@@ -167,12 +212,21 @@ export default function App() {
               </div>
             </div>
             <div className="forecast-grid">
-              {dividendYears.map((year) => (
-                <div className="forecast-year" key={year}>
-                  <span>{year}</span>
-                  <strong>{euro.format(dividendForYear(year))}</strong>
-                </div>
-              ))}
+              {dividendYears.map((year) => {
+                const totals = Object.entries(dividendForYear(year));
+                return (
+                  <div className="forecast-year" key={year}>
+                    <span>{year}</span>
+                    {totals.length > 0 ? (
+                      totals.map(([currency, amount]) => (
+                        <strong key={currency}>{formatCurrency(amount, currency)}</strong>
+                      ))
+                    ) : (
+                      <strong>{formatCurrency(0)}</strong>
+                    )}
+                  </div>
+                );
+              })}
             </div>
             <p className="disclaimer">
               Simulation indicative basée sur des prix et dividendes fictifs. Ces montants ne sont pas des prévisions financières.
