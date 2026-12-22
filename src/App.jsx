@@ -31,6 +31,7 @@ const dividendFiscalYears = [
     ),
   ),
 ].sort((a, b) => a - b);
+const dividendDisplayYears = dividendFiscalYears.slice(-5);
 const latestDividendYear = dividendYears.at(-1);
 const currentYear = new Date().getFullYear();
 const forecastYears = Array.from(
@@ -128,7 +129,7 @@ export default function App() {
     sumDividendsByCurrency(
       holdings.flatMap((stock) =>
         getDisplayableDividends(stock.dividends)
-          .filter((entry) => entry.year === year)
+          .filter((entry) => (entry.fiscalYear ?? entry.year) === year)
           .map((entry) => ({
             ...entry,
             amount: entry.amount * portfolio[stock.symbol],
@@ -499,11 +500,11 @@ export default function App() {
               <span className="dividend-icon">↗</span>
               <div>
                 <h3>Dividendes par année</h3>
-                <p>Montant annuel estimé, à portefeuille constant</p>
+                <p>Montant annuel estimé par exercice fiscal, à portefeuille constant</p>
               </div>
             </div>
             <div className="forecast-grid">
-              {dividendYears.map((year) => {
+              {dividendDisplayYears.map((year) => {
                 const totals = Object.entries(dividendForYear(year));
                 return (
                   <div className="forecast-year" key={year}>
