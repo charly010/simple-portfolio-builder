@@ -56,6 +56,13 @@
     "sector": "Industrials"
   },
   {
+    "symbol": "AMUN",
+    "name": "Amundi",
+    "price": 98,
+    "dividends": [],
+    "sector": "Financials"
+  },
+  {
     "symbol": "MT",
     "name": "ArcelorMittal",
     "price": 27.6,
@@ -302,6 +309,85 @@
     "sector": "Health Care"
   },
   {
+    "symbol": "GTT",
+    "name": "GTT",
+    "price": 200,
+    "dividends": [
+      {
+        "paymentDate": "2022-06-08",
+        "amount": 1.75,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2022-12-15",
+        "amount": 1.55,
+        "year": 2022,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-14",
+        "amount": 1.55,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-12-14",
+        "amount": 1.85,
+        "year": 2023,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-06-20",
+        "amount": 2.51,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-12-12",
+        "amount": 3.67,
+        "year": 2024,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-06-19",
+        "amount": 3.83,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-12-11",
+        "amount": 4.0,
+        "year": 2025,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-06-19",
+        "amount": 4.94,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-12-10",
+        "amount": 4.3,
+        "year": 2026,
+        "fiscalYear": 2026,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.gtt.fr/fr/finance/action-gtt/dividendes",
+    "sector": "Energy"
+  },
+  {
     "symbol": "RMS",
     "name": "Hermès",
     "price": 1200,
@@ -393,6 +479,50 @@
     ],
     "dividendSourceUrl": "https://finance.hermes.com/fr/action-et-dividendes/?ref=lemediadelinvestisseur.fr",
     "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "IPS",
+    "name": "Ipsos",
+    "price": 35,
+    "dividends": [
+      {
+        "paymentDate": "2022-07-05",
+        "amount": 1.15,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-07-05",
+        "amount": 1.35,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-07-03",
+        "amount": 1.65,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-07-03",
+        "amount": 1.85,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-07-03",
+        "amount": 2.0,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.ipsos.com/fr-fr/investisseurs/actionnaires",
+    "sector": "Communication Services"
   },
   {
     "symbol": "KER",
@@ -722,6 +852,64 @@
     "sector": "Consumer Discretionary"
   },
   {
+    "symbol": "RUB",
+    "name": "Rubis",
+    "price": 36,
+    "dividends": [
+      {
+        "paymentDate": "2022-06-16",
+        "amount": 1.86,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-15",
+        "amount": 1.92,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-06-18",
+        "amount": 1.98,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-11-08",
+        "amount": 0.75,
+        "year": 2024,
+        "fiscalYear": 2024,
+        "type": "special"
+      },
+      {
+        "paymentDate": "2025-06-19",
+        "amount": 2.03,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-06-18",
+        "amount": 2.07,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-12-16",
+        "amount": 1.5,
+        "year": 2026,
+        "fiscalYear": 2026,
+        "type": "special"
+      }
+    ],
+    "dividendSourceUrl": "https://www.rubis.fr/investisseurs/action-rubis/#dividende",
+    "sector": "Energy"
+  },
+  {
     "symbol": "SAF",
     "name": "Safran",
     "price": 218.5,
@@ -822,6 +1010,94 @@
     ],
     "dividendSourceUrl": "https://www.se.com/ww/fr/about-us/investor-relations/share-information/dividend/",
     "sector": "Industrials"
+  },
+  {
+    "symbol": "SCR",
+    "name": "SCOR",
+    "price": 38,
+    "dividends": [
+      {
+        "paymentDate": "2022-05-24",
+        "amount": 1.8,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-01",
+        "amount": 1.4,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-05-23",
+        "amount": 1.8,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-05-06",
+        "amount": 1.8,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-05-06",
+        "amount": 1.9,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.scor.com/fr/evenements/assemblee-generale-mixte-2025",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "SEB",
+    "name": "Seb",
+    "price": 53,
+    "dividends": [
+      {
+        "paymentDate": "2022-06-02",
+        "amount": 2.45,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2023-06-02",
+        "amount": 2.45,
+        "year": 2023,
+        "fiscalYear": 2022,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2024-06-05",
+        "amount": 2.62,
+        "year": 2024,
+        "fiscalYear": 2023,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2025-06-05",
+        "amount": 2.80,
+        "year": 2025,
+        "fiscalYear": 2024,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2026-05-22",
+        "amount": 2.80,
+        "year": 2026,
+        "fiscalYear": 2025,
+        "type": "normal"
+      }
+    ],
+    "dividendSourceUrl": "https://www.groupeseb.com/fr/cours-action-seb",
+    "sector": "Consumer Discretionary"
   },
   {
     "symbol": "GLE",
@@ -1346,237 +1622,4 @@
     ],
     "dividendSourceUrl": "https://vivendi.com/actionnaires-investisseurs/l-action-vivendi/",
     "sector": "Communication Services"
-  },
-  {
-    "symbol": "RUB",
-    "name": "Rubis",
-    "price": 36,
-    "dividends": [
-      {
-        "paymentDate": "2022-06-16",
-        "amount": 1.86,
-        "year": 2022,
-        "fiscalYear": 2021,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2023-06-15",
-        "amount": 1.92,
-        "year": 2023,
-        "fiscalYear": 2022,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-06-18",
-        "amount": 1.98,
-        "year": 2024,
-        "fiscalYear": 2023,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-11-08",
-        "amount": 0.75,
-        "year": 2024,
-        "fiscalYear": 2024,
-        "type": "special"
-      },
-      {
-        "paymentDate": "2025-06-19",
-        "amount": 2.03,
-        "year": 2025,
-        "fiscalYear": 2024,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-06-18",
-        "amount": 2.07,
-        "year": 2026,
-        "fiscalYear": 2025,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-12-16",
-        "amount": 1.5,
-        "year": 2026,
-        "fiscalYear": 2026,
-        "type": "special"
-      }
-    ],
-    "dividendSourceUrl": "https://www.rubis.fr/investisseurs/action-rubis/#dividende",
-    "sector": "Energy"
-  },
-  {
-    "symbol": "GTT",
-    "name": "GTT",
-    "price": 200,
-    "dividends": [
-      {
-        "paymentDate": "2022-06-08",
-        "amount": 1.75,
-        "year": 2022,
-        "fiscalYear": 2021,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2022-12-15",
-        "amount": 1.55,
-        "year": 2022,
-        "fiscalYear": 2022,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2023-06-14",
-        "amount": 1.55,
-        "year": 2023,
-        "fiscalYear": 2022,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2023-12-14",
-        "amount": 1.85,
-        "year": 2023,
-        "fiscalYear": 2023,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-06-20",
-        "amount": 2.51,
-        "year": 2024,
-        "fiscalYear": 2023,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-12-12",
-        "amount": 3.67,
-        "year": 2024,
-        "fiscalYear": 2024,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2025-06-19",
-        "amount": 3.83,
-        "year": 2025,
-        "fiscalYear": 2024,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2025-12-11",
-        "amount": 4.0,
-        "year": 2025,
-        "fiscalYear": 2025,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-06-19",
-        "amount": 4.94,
-        "year": 2026,
-        "fiscalYear": 2025,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-12-10",
-        "amount": 4.3,
-        "year": 2026,
-        "fiscalYear": 2026,
-        "type": "normal"
-      }
-    ],
-    "dividendSourceUrl": "https://www.gtt.fr/fr/finance/action-gtt/dividendes",
-    "sector": "Energy"
-  },
-  {
-    "symbol": "AMUN",
-    "name": "Amundi",
-    "price": 98,
-    "dividends": [],
-    "sector": "Financials"
-  },
-  {
-    "symbol": "SCR",
-    "name": "SCOR",
-    "price": 38,
-    "dividends": [
-      {
-        "paymentDate": "2022-05-24",
-        "amount": 1.8,
-        "year": 2022,
-        "fiscalYear": 2021,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2023-06-01",
-        "amount": 1.4,
-        "year": 2023,
-        "fiscalYear": 2022,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-05-23",
-        "amount": 1.8,
-        "year": 2024,
-        "fiscalYear": 2023,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2025-05-06",
-        "amount": 1.8,
-        "year": 2025,
-        "fiscalYear": 2024,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-05-06",
-        "amount": 1.9,
-        "year": 2026,
-        "fiscalYear": 2025,
-        "type": "normal"
-      }
-    ],
-    "dividendSourceUrl": "https://www.scor.com/fr/evenements/assemblee-generale-mixte-2025",
-    "sector": "Financials"
-  },
-  {
-    "symbol": "IPS",
-    "name": "Ipsos",
-    "price": 35,
-    "dividends": [
-      {
-        "paymentDate": "2022-07-05",
-        "amount": 1.15,
-        "year": 2022,
-        "fiscalYear": 2021,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2023-07-05",
-        "amount": 1.35,
-        "year": 2023,
-        "fiscalYear": 2022,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2024-07-03",
-        "amount": 1.65,
-        "year": 2024,
-        "fiscalYear": 2023,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2025-07-03",
-        "amount": 1.85,
-        "year": 2025,
-        "fiscalYear": 2024,
-        "type": "normal"
-      },
-      {
-        "paymentDate": "2026-07-03",
-        "amount": 2.0,
-        "year": 2026,
-        "fiscalYear": 2025,
-        "type": "normal"
-      }
-    ],
-    "dividendSourceUrl": "https://www.ipsos.com/fr-fr/investisseurs/actionnaires",
-    "sector": "Communication Services"
-  }
-]
+  }]
