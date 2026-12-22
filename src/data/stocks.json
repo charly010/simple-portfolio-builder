@@ -771,6 +771,20 @@
     "price": 69,
     "dividends": [
       {
+        "paymentDate": "2021-07-09",
+        "amount": 1.33,
+        "year": 2021,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
+        "paymentDate": "2021-11-24",
+        "amount": 1.79,
+        "year": 2021,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
+      {
         "paymentDate": "2022-07-08",
         "amount": 1.56,
         "year": 2022,
@@ -1465,6 +1479,13 @@
     "name": "Veolia",
     "price": 29.1,
     "dividends": [
+      {
+        "paymentDate": "2022-05-11",
+        "amount": 1,
+        "year": 2022,
+        "fiscalYear": 2021,
+        "type": "normal"
+      },
       {
         "paymentDate": "2023-05-11",
         "amount": 1.12,

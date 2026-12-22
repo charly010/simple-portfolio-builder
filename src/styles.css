@@ -157,12 +157,14 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .portfolio-inner { max-width: 1400px; margin: auto; }
 .portfolio-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.portfolio-metrics { display: flex; align-items: flex-end; gap: 22px; }
 .portfolio-heading .eyebrow { margin-bottom: 7px; }
 .portfolio-heading h2 { margin-bottom: 3px; font-size: 26px; }
 .portfolio-hint { margin-bottom: 0; color: var(--muted); font-size: 12px; }
 .portfolio-total { display: grid; gap: 4px; text-align: right; }
 .portfolio-total span { color: var(--muted); font-size: 11px; }
 .portfolio-total strong { font: 700 23px Manrope, sans-serif; letter-spacing: -.5px; }
+.portfolio-total small { color: var(--muted); font-size: 9px; }
 .empty-portfolio {
   min-height: 124px;
   margin: 19px 0;
@@ -200,7 +202,7 @@ h1, h2, h3, p { margin-top: 0; }
 .dividend-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; color: #247449; background: #e9f4ec; font-size: 16px; }
 .dividend-intro h3 { margin-bottom: 2px; font-size: 12px; font-weight: 700; }
 .dividend-intro p { margin-bottom: 0; color: var(--muted); font-size: 10px; }
-.forecast-grid { margin: 14px 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.forecast-grid { margin: 14px 0 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .forecast-year { display: grid; gap: 4px; padding-left: 12px; border-left: 1px solid #e1e8e1; }
 .forecast-year:first-child { padding-left: 0; border-left: 0; }
 .forecast-year span { color: #748078; font-size: 10px; }
@@ -250,12 +252,17 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .stock-modal-close:hover { color: #fff; background: var(--green); border-color: var(--green); }
 .stock-modal-content { padding: 20px 26px 24px; }
+.stock-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 21px;
+}
 .stock-detail-growth {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 21px;
   padding: 14px 16px;
   border: 1px solid #e4efe6;
   border-radius: 10px;
@@ -307,6 +314,7 @@ h1, h2, h3, p { margin-top: 0; }
   .stock-card .quantity-control { align-self: flex-end; }
   .portfolio-section { padding: 28px 18px 35px; }
   .portfolio-heading h2 { font-size: 22px; }
+  .portfolio-metrics { gap: 12px; }
   .portfolio-total strong { font-size: 18px; }
   .portfolio-total span { max-width: 120px; font-size: 10px; }
   .holding-row { grid-template-columns: minmax(92px, 1fr) minmax(35px, .7fr) 42px 72px 52px; gap: 7px; }
@@ -322,6 +330,7 @@ h1, h2, h3, p { margin-top: 0; }
   .stock-modal-header { padding: 20px 18px 16px; }
   .stock-modal-header h2 { font-size: 20px; }
   .stock-modal-content { padding: 16px 18px 19px; }
+  .stock-detail-metrics { grid-template-columns: 1fr; }
   .stock-detail-columns { grid-template-columns: 1fr; gap: 17px; }
   .stock-detail-growth { align-items: flex-start; flex-direction: column; gap: 6px; }
 }

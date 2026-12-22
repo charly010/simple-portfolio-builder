@@ -4,6 +4,10 @@ import {
   createAverageDividendIncreases,
   createDividendProjections,
 } from "./utils/dividendForecast.js";
+import {
+  calculatePortfolioDividendYield,
+  getLatestAnnualDividendAmounts,
+} from "./utils/dividendYield.js";
 
 const currencyFormatters = new Map();
 const getDisplayableDividends = (dividends) =>
@@ -28,12 +32,17 @@ const dividendFiscalYears = [
   ),
 ].sort((a, b) => a - b);
 const latestDividendYear = dividendYears.at(-1);
-const forecastYears =
-  latestDividendYear === undefined
-    ? []
-    : Array.from({ length: 5 }, (_, index) => latestDividendYear + index + 1);
+const currentYear = new Date().getFullYear();
+const forecastYears = Array.from(
+  { length: 10 },
+  (_, index) => currentYear + index + 1,
+);
+const modalForecastYears = Array.from(
+  { length: 5 },
+  (_, index) => currentYear + index + 1,
+);
 const dividendHistoryYears = dividendFiscalYears
-  .filter((year) => year < new Date().getFullYear())
+  .filter((year) => year < currentYear)
   .slice(-5);
 
 function formatCurrency(amount, currency = "EUR") {
@@ -107,6 +116,10 @@ export default function App() {
     (total, stock) => total + stock.price * portfolio[stock.symbol],
     0,
   );
+  const portfolioDividendYield = calculatePortfolioDividendYield(
+    holdings,
+    portfolio,
+  );
   const highestHoldingValue = Math.max(
     1,
     ...pricedHoldings.map((stock) => stock.price * portfolio[stock.symbol]),
@@ -136,7 +149,9 @@ export default function App() {
         const year = entry.fiscalYear ?? entry.year;
         years.set(year, [...(years.get(year) ?? []), entry]);
         return years;
-      }, new Map())].sort(([yearA], [yearB]) => yearA - yearB)
+      }, new Map())]
+        .filter(([year]) => dividendHistoryYears.includes(year))
+        .sort(([yearA], [yearB]) => yearA - yearB)
     : [];
   const selectedStockProjections = selectedStock
     ? normalDividendProjections.get(selectedStock.symbol) ?? {}
@@ -144,6 +159,12 @@ export default function App() {
   const selectedStockGrowthRates = selectedStock
     ? averageDividendIncreases.get(selectedStock.symbol) ?? {}
     : {};
+  const selectedStockYields =
+    selectedStock && typeof selectedStock.price === "number" && selectedStock.price > 0
+      ? Object.entries(getLatestAnnualDividendAmounts(selectedStock.dividends)).map(
+          ([currency, amount]) => [currency, amount / selectedStock.price],
+        )
+      : [];
 
   useEffect(() => {
     if (!selectedStock) return undefined;
@@ -322,17 +343,31 @@ export default function App() {
             </header>
 
             <div className="stock-modal-content">
-              <div className="stock-detail-growth">
-                <span>Augmentation annuelle moyenne · 5 exercices</span>
-                {Object.entries(selectedStockGrowthRates).length > 0 ? (
-                  Object.entries(selectedStockGrowthRates).map(([currency, rate]) => (
-                    <strong key={currency}>
-                      {formatPercentage(rate)} <small>{currency}</small>
-                    </strong>
-                  ))
-                ) : (
-                  <strong>Indisponible</strong>
-                )}
+              <div className="stock-detail-metrics">
+                <div className="stock-detail-growth">
+                  <span>Rendement indicatif · dividende annuel / cours</span>
+                  {selectedStockYields.length > 0 ? (
+                    selectedStockYields.map(([currency, rate]) => (
+                      <strong key={currency}>
+                        {formatPercentage(rate)} <small>{currency}</small>
+                      </strong>
+                    ))
+                  ) : (
+                    <strong>Indisponible</strong>
+                  )}
+                </div>
+                <div className="stock-detail-growth">
+                  <span>Augmentation annuelle moyenne · 5 exercices</span>
+                  {Object.entries(selectedStockGrowthRates).length > 0 ? (
+                    Object.entries(selectedStockGrowthRates).map(([currency, rate]) => (
+                      <strong key={currency}>
+                        {formatPercentage(rate)} <small>{currency}</small>
+                      </strong>
+                    ))
+                  ) : (
+                    <strong>Indisponible</strong>
+                  )}
+                </div>
               </div>
 
               <div className="stock-detail-columns">
@@ -358,9 +393,9 @@ export default function App() {
 
                 <section className="stock-detail-section" aria-labelledby="stock-forecast-title">
                   <h3 id="stock-forecast-title">Prévisions de dividendes</h3>
-                  {forecastYears.some((year) => selectedStockProjections[year]) ? (
+                  {modalForecastYears.some((year) => selectedStockProjections[year]) ? (
                     <div className="stock-detail-list">
-                      {forecastYears.map((year) => {
+                      {modalForecastYears.map((year) => {
                         const amounts = selectedStockProjections[year];
                         return amounts ? (
                           <div className="stock-detail-row" key={year}>
@@ -380,7 +415,7 @@ export default function App() {
                 </section>
               </div>
               <p className="stock-modal-disclaimer">
-                Les prévisions sont indicatives, établies à partir de l’historique des dividendes normaux. Les dividendes spéciaux sont exclus.
+                Le rendement est calculé à partir des dividendes normaux de la dernière année disponible et du cours indiqué, sans conversion de devise. Les prévisions sont indicatives et les dividendes spéciaux sont exclus.
               </p>
             </div>
           </section>
@@ -397,15 +432,25 @@ export default function App() {
                 {totalShares} action{totalShares > 1 ? "s" : ""} · {holdings.length} ligne{holdings.length > 1 ? "s" : ""}
               </p>
             </div>
-            <div className="portfolio-total">
-              <span>
-                {unpricedHoldings.length > 0
-                  ? "Valeur estimée (cours disponibles)"
-                  : "Valeur totale estimée"}
-              </span>
-              <strong>
-                {pricedHoldings.length > 0 ? formatCurrency(portfolioValue) : "—"}
-              </strong>
+            <div className="portfolio-metrics">
+              <div className="portfolio-total">
+                <span>
+                  {unpricedHoldings.length > 0
+                    ? "Valeur estimée (cours disponibles)"
+                    : "Valeur totale estimée"}
+                </span>
+                <strong>
+                  {pricedHoldings.length > 0 ? formatCurrency(portfolioValue) : "—"}
+                </strong>
+              </div>
+              <div className="portfolio-total">
+                <span>Rendement total du dividende</span>
+                <strong>
+                  {portfolioDividendYield === null
+                    ? "—"
+                    : formatPercentage(portfolioDividendYield)}
+                </strong>
+              </div>
             </div>
           </div>
 
@@ -474,9 +519,6 @@ export default function App() {
                 );
               })}
             </div>
-            <p className="disclaimer">
-              Simulation indicative basée sur des prix et dividendes fictifs. Ces montants ne sont pas des prévisions financières.
-            </p>
           </div>
 
           <div className="dividend-panel">
@@ -484,7 +526,7 @@ export default function App() {
               <span className="dividend-icon">↗</span>
               <div>
                 <h3>Prévisions de dividendes</h3>
-                <p>Projection annuelle à portefeuille constant</p>
+                <p>Projection annuelle à portefeuille constant · 10 ans</p>
               </div>
             </div>
             <div className="forecast-grid">
